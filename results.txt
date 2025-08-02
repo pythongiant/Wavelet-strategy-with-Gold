@@ -1,0 +1,27 @@
+Start                     2020-01-24 13:00:00
+End                       2025-07-18 22:00:00
+Duration                   2002 days 09:00:00
+Exposure Time [%]                   99.882418
+Equity Final [$]                492402.972563
+Equity Peak [$]                 569542.848978
+Return [%]                         392.402973
+Buy & Hold Return [%]              114.843753
+Return (Ann.) [%]                   26.833394
+Volatility (Ann.) [%]               16.707499
+Sharpe Ratio                         1.606069
+Sortino Ratio                         3.30617
+Calmar Ratio                          1.51289
+Max. Drawdown [%]                  -17.736516
+Avg. Drawdown [%]                   -0.670293
+Max. Drawdown Duration      249 days 19:00:00
+Avg. Drawdown Duration        2 days 22:52:00
+# Trades                                 1382
+Win Rate [%]                        56.874096
+Best Trade [%]                        9.12239
+Worst Trade [%]                     -7.861298
+Avg. Trade [%]                       0.115925
+Max. Trade Duration          13 days 16:00:00
+Avg. Trade Duration           1 days 10:43:00
+Profit Factor                        1.527473
+Expectancy [%]                       0.120559
+SQN                                  3.141701

@@ -56,7 +56,7 @@ class WaveletStrategy(Strategy):
                       tp=price * (1 - self.take_profit_pct))
 
 # === Load and Clean Data ===
-folder_path = 'data/gold'
+folder_path = '../data/gold'
 csv_files = sorted([f for f in os.listdir(folder_path) if f.endswith('.csv')])
 
 df_list = []
@@ -100,8 +100,10 @@ for i in range(num_intervals):
 
     bt = Backtest(interval_data, WaveletStrategy, cash=10000, commission=0.001, exclusive_orders=True)
     result = bt.run()
-    print(bt._results)
+    
+   
     trades = result._trades
+    
     trades['StartDate'] = start_date.date()
     trades['EndDate'] = end_date.date()
 
@@ -116,10 +118,13 @@ final_trades.to_csv("last_30_day_interval_trades.csv", index=False)
 for i, res in enumerate(interval_results):
     print(f"\nInterval {i+1}: Return = {res['Return [%]']:.2f}%, Trades = {res['# Trades']}")
 
-# # Export forward trades
-# forward_trades = res_forward._trades
-# forward_trades.to_csv("forward_test_trades.csv", index=False)
-
+# === Single Backtest and Equity Curve for Full Data ===
+bt_full = Backtest(data, WaveletStrategy, cash=100000, commission=0.001, exclusive_orders=True)
+result_full = bt_full.run()
+bt_full.plot()  # Show single equity curve for entire dataset
+file = open("results.txt","w")
+print(result_full)
+file.write(str(result_full))
 # === Extract Metrics per Interval ===
 metrics = []
 
@@ -139,7 +144,7 @@ for i, res in enumerate(interval_results):
         'Equity Peak [$]': res.get('Equity Peak [$]', np.nan),
         'Profit Factor': res.get('Profit Factor', np.nan),
     })
-    print(metrics[-1])
+    # print(metrics[-1])
 
 # === Save All Metrics to CSV ===
 metrics_df = pd.DataFrame(metrics)
@@ -162,7 +167,6 @@ plt.grid(True)
 plt.legend()
 plt.tight_layout()
 plt.savefig("interval_returns_plot.png")
-plt.show()
 
 # === Split into Backtest and Forward Test ===
 N_total = len(interval_results)
@@ -195,7 +199,7 @@ plt.legend()
 plt.grid(True)
 plt.tight_layout()
 plt.savefig("train_vs_test_returns.png")
-plt.show()
+
 def monte_carlo_simulation(returns, num_simulations=1000, num_intervals=60):
     simulations = []
 
@@ -250,7 +254,6 @@ plt.legend()
 plt.grid(True)
 plt.tight_layout()
 plt.savefig("monte_carlo_simulations_bootstrap.png")
-plt.show()
 
 
 def expected_shortfall(returns, alpha=0.05):
